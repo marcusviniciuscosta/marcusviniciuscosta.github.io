@@ -1,0 +1,21 @@
+/* Ajustes do currículo sobre a identidade visual existente. */
+html {scroll-padding-top: 5rem;}
+.skip {position:fixed;left:1rem;top:-6rem;z-index:1100;padding:.6rem 1rem;background:white;color:var(--secondary-color);}
+.skip:focus {top:1rem;}
+:focus-visible {outline:3px solid currentColor;outline-offset:3px;}
+.social-links {margin-top:0;flex-wrap:wrap;}
+.social-links a,.top-link {color:white;font-size:1rem;text-decoration:underline;text-underline-offset:.2em;padding:.3rem;}
+nav .nav-list {display:flex;position:static;flex-flow:row wrap;align-items:center;justify-content:center;gap:.15rem .8rem;width:100%;max-height:none;overflow:visible;box-shadow:none;}
+nav .nav-list a {display:block;padding:.55rem .3rem;color:var(--secondary-color);font-weight:600;}
+.section:nth-child(even) {background:white;}
+.about-content,.credentials {max-width:72ch;margin-inline:auto;}
+.about-content p,.credentials li,.card p,.card blockquote,.timeline-content p {text-align:left;}
+.about-content h3:not(:first-child),figcaption,.more {margin-top:1rem;}
+.more {text-align:center;}
+main a:not(.cta-button) {text-decoration:underline;text-underline-offset:.15em;}
+.credentials {padding-left:1.25rem;}
+.credentials li {margin:.65rem 0;}
+.cards-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));}
+.social-links a:focus-visible,footer a:focus-visible {outline-color:white;}
+@media(max-width:768px){nav {position:static;}html {scroll-padding-top:1rem;}nav .nav-list {gap:0 .6rem;}.section {padding:2.5rem 0;}.timeline-item {padding-right:0;}.profile-container,.container {overflow-wrap:break-word;}}
+@media print {nav,.skip,.social-links,.more,#contact,footer {display:none;}header {background:none;color:black;} .section {padding:1rem 0;} .card,.timeline-content,.education-item {break-inside:avoid;box-shadow:none;}.timeline-item {width:100%;left:0;} .timeline::after,.timeline-item::after {display:none;}}
