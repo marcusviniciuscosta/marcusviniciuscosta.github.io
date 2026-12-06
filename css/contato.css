@@ -1,0 +1,10 @@
+.contact-form .privacy-note {
+  margin-block: 0 clamp(1.25rem, 3vw, 2rem);
+  line-height: 1.55;
+}
+.contact-form .form-control { font-size: 1rem; }
+.contact-form .btn { min-height: 44px; }
+@media (max-width: 30rem) {
+  .contact-form { padding: 1.25rem; }
+  .contact-form .btn, #contact .cta-button { width: 100%; min-width: 0; }
+}
