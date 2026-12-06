@@ -18,4 +18,41 @@ main a:not(.cta-button) {text-decoration:underline;text-underline-offset:.15em;}
 .cards-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));}
 .social-links a:focus-visible,footer a:focus-visible {outline-color:white;}
 @media(max-width:768px){nav {position:static;}html {scroll-padding-top:1rem;}nav .nav-list {gap:0 .6rem;}.section {padding:2.5rem 0;}.timeline-item {padding-right:0;}.profile-container,.container {overflow-wrap:break-word;}}
+
+/* Títulos de resultados são frases, não contadores isolados. */
+#achievements .container {container-type:inline-size;}
+#achievements .cards-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:1rem;
+}
+@container (min-width:38rem) {
+  #achievements .cards-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@container (min-width:70rem) {
+  #achievements .cards-grid {grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+#achievements .card {
+  min-inline-size:0;
+  height:auto;
+  padding:clamp(1rem,2vw,1.5rem);
+  text-align:start;
+  gap:.75rem;
+  border:1px solid var(--border-color);
+  box-shadow:0 2px 8px rgb(2 62 138 / 6%);
+}
+#achievements .card-title {
+  font-size:clamp(1.25rem,1.05rem + .7vw,1.625rem);
+  line-height:1.22;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+  margin:0;
+}
+#achievements .card p {font-size:1rem;line-height:1.55;overflow-wrap:anywhere;margin:0;}
+/* Uma linha comum para títulos e outra para descrições, sem altura fixa. */
+@supports (grid-template-rows:subgrid) {
+  #achievements .card {display:grid;grid-row:span 2;grid-template-rows:subgrid;}
+}
+nav .nav-list a {min-height:44px;padding-inline:.625rem;}
+nav .nav-list a:hover,nav .nav-list a:focus-visible {text-decoration:underline;text-underline-offset:.2em;}
 @media print {nav,.skip,.social-links,.more,#contact,footer {display:none;}header {background:none;color:black;} .section {padding:1rem 0;} .card,.timeline-content,.education-item {break-inside:avoid;box-shadow:none;}.timeline-item {width:100%;left:0;} .timeline::after,.timeline-item::after {display:none;}}
